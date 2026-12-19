@@ -1,0 +1,11 @@
+# Débito conhecido: arquivos que ainda citam nomes do Tibia e que o scanner aceita por enquanto.
+# Regra: nada em art/, content/world, content/monster, content/npc, content/scripts ou client-ui/ entra aqui.
+# Cada entrada sai desta lista quando o arquivo for reescrito.
+
+# Motor (código dos forks). Some aos poucos conforme os sistemas herdados forem removidos ou renomeados.
+engine/server/*
+engine/client/*
+
+# Núcleo Lua herdado do Canary: usa nomes de API do motor ("bosstiary", "hireling") e será reescrito na F1.
+content/core/scripts/lib/register_monster_type.lua
+content/core/modules/scripts/npc/npc_dialog.lua

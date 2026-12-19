@@ -1,0 +1,18 @@
+kind: outfit
+name: aventureiro
+sprite_size:
+- 32
+- 32
+layers: 1
+pattern:
+- 4
+- 1
+- 1
+groups:
+- name: idle
+  sheet: parado.png
+  frames: 1
+- name: moving
+  sheet: andando.png
+  frames: 4
+  frame_ms: 120

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/assetc a partir de art/source. Não edite à mão. -->
+<items>
+	<item id="100" article="a" name="relva">
+		<attribute key="primarytype" value="chão"/>
+	</item>
+	<item id="101" article="a" name="terra batida">
+		<attribute key="primarytype" value="chão"/>
+	</item>
+	<item id="102" article="a" name="muro de pedra">
+		<attribute key="primarytype" value="construção"/>
+	</item>
+</items>

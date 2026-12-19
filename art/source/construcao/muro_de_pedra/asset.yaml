@@ -1,0 +1,23 @@
+kind: object
+name: muro de pedra
+sprite_size:
+- 32
+- 32
+layers: 1
+pattern:
+- 1
+- 1
+- 1
+groups:
+- name: initial
+  sheet: frames.png
+  frames: 1
+flags:
+  bottom: true
+  unpass: true
+  unmove: true
+  unsight: true
+item:
+  article: a
+  attributes:
+    primarytype: construção

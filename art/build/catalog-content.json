@@ -1,0 +1,14 @@
+[
+ {
+  "type": "appearances",
+  "file": "appearances.dat"
+ },
+ {
+  "type": "sprite",
+  "file": "sprites-0.bmp.lzma",
+  "spritetype": 0,
+  "firstspriteid": 1,
+  "lastspriteid": 23,
+  "area": 64
+ }
+]

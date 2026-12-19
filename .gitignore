@@ -1,0 +1,19 @@
+# Builds e binários
+engine/server/build/
+engine/server/canary
+engine/server/world-tool
+engine/client/build/
+engine/client/otclient
+engine/client/legendsidle
+__pycache__/
+*.pyc
+
+# Execução local
+run/
+*.log
+art/preview/
+
+# Segredos: a chave privada RSA nunca entra no repositório
+key.pem
+*.pem
+infra/secrets/

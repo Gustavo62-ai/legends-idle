@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Visuais do Legends Idle. looktype = ID do visual em art/ids.lock.json -->
+<outfits>
+	<outfit type="0" looktype="1" name="Aventureira" premium="no" unlocked="yes" enabled="yes" />
+	<outfit type="1" looktype="1" name="Aventureiro" premium="no" unlocked="yes" enabled="yes" />
+</outfits>

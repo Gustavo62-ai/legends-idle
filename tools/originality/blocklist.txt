@@ -1,0 +1,56 @@
+# Nomes que não podem aparecer no conteúdo do Legends Idle (marcas, lugares e personagens do Tibia).
+# Um por linha. Comparação sem diferenciar maiúsculas, palavra inteira.
+Tibia
+CipSoft
+Rookgaard
+Thais
+Carlin
+Venore
+Edron
+Kazordoon
+Ab'Dendriel
+Darashia
+Ankrahmun
+Port Hope
+Liberty Bay
+Svargrond
+Yalahar
+Farmine
+Gray Beach
+Rathleton
+Roshamuul
+Issavi
+Feyrist
+Zao
+Oramond
+Krailos
+Marapur
+Ferumbras
+Orshabaal
+Morgaroth
+Ghazbaran
+Zathroth
+Tibianus
+Fardos
+Uman
+Crunor
+Banor
+Elite Knight
+Royal Paladin
+Master Sorcerer
+Elder Druid
+Exalted Monk
+Wheel of Destiny
+Gem Atelier
+Imbuement
+Imbuing
+Tibia Coins
+Bosstiary
+Hireling
+Prey Wildcard
+Exaltation Forge
+Soulpit
+Cults of Tibia
+Inquisition
+Venore
+Dawnport

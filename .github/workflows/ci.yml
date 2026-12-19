@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  conteudo:
+    name: Originalidade e assets
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install grpcio-tools protobuf pyyaml pillow
+      - name: Scanner de originalidade
+        run: python3 tools/originality/scan.py
+      - name: Arte e assets reproduzíveis
+        run: |
+          python3 tools/artgen/f0_basics.py
+          python3 tools/assetc/assetc.py
+          python3 tools/assetc/test_assetc.py
+          python3 tools/mapgen/f0_clareira.py
+          git diff --stat --exit-code -- art/source art/build art/ids.lock.json content/core/items content/world

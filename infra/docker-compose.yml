@@ -1,0 +1,18 @@
+# Infra de desenvolvimento do Legends Idle: banco MariaDB.
+# O servidor roda fora do Docker durante o desenvolvimento (ver docs/DESENVOLVIMENTO.md).
+services:
+  database:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${LI_DB_ROOT_PASSWORD:-legends}
+      MARIADB_DATABASE: legends_idle
+      MARIADB_USER: legends
+      MARIADB_PASSWORD: ${LI_DB_PASSWORD:-legends}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - db:/var/lib/mysql
+      - ../engine/server/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed/02-dev-account.sql:/docker-entrypoint-initdb.d/02-dev-account.sql:ro
+volumes:
+  db:

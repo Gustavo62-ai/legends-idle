@@ -1,0 +1,1 @@
+-- Carregado pelo lib.lua. Bibliotecas do jogo entram aqui.
