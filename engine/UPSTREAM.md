@@ -14,6 +14,8 @@ Os arquivos `LICENSE` originais ficam em cada pasta e não podem ser removidos.
 - `engine/server/data/items/appearances.dat`: catálogo de objetos extraído do cliente oficial.
 - `engine/server/key.pem`: chave RSA pública de exemplo.
 - `engine/client/mods/game_bot/`: bot do lado do cliente (o idle do Legends Idle roda no servidor).
+- `engine/client/mods/client_mods/mods.otmod`: `game_bot` saiu da lista `load-later`. A pasta `mods` tem um `.gitignore` com `*` no upstream; os arquivos dela entram aqui com `git add -f`.
+- `engine/client/init.lua`: servidor padrão é o login HTTP local (`http://127.0.0.1:8088/login`).
 
 ## O que foi alterado
 

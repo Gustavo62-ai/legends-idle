@@ -23,8 +23,9 @@ python3 tools/mapgen/f0_clareira.py    # gera content/world/clareira.otbm
 cd infra && docker compose up -d
 ```
 
-Cria o banco `legends_idle` com o esquema do motor e a conta de desenvolvimento
-`dev` / senha `dev`, com a personagem "Aventureira" na Clareira do Início.
+Sobe o MariaDB (banco `legends_idle`, com o esquema do motor) e o servidor de login HTTP
+(`opentibiabr/login-server`, porta 8088). Conta de desenvolvimento: e-mail `dev@localhost`,
+senha `dev`, com a personagem "Aventureira" na Clareira do Início.
 
 ## 3. Servidor
 
@@ -59,8 +60,28 @@ cp /caminho/da/key.pem key.pem
 ../engine/server/canary
 ```
 
-O servidor está pronto quando aparece `Legends Idle server online!`.
-Login na porta 7171, jogo na 7172.
+O servidor está pronto quando aparece `Legends Idle server online!`. O jogo fica na porta 7172.
+O login é pelo servidor HTTP na 8088: no protocolo 15.25 o cliente manda o nome do mundo antes
+do pacote de login, e o login por socket na 7171 não funciona.
+
+## 3b. Cliente
+
+```bash
+cd engine/client
+export VCPKG_OVERLAY_PORTS=$PWD/../../tools/build/vcpkg-overlay-client
+cmake --preset linux-release
+cmake --build --preset linux-release
+```
+
+Os assets chegam em `engine/client/data/things/1525/` pelo `assetc.py` (passo 1). O cliente já
+abre apontando para `http://127.0.0.1:8088/login`: basta entrar com `dev@localhost` / `dev`.
+
+### Teste automático de login
+
+Sem tela, com `Xvfb :99` rodando, copie um script de teste para `engine/client/legendsidlerc.lua`
+(o cliente executa esse arquivo no início, se existir), rode `DISPLAY=:99 ./otclient` e apague o
+script depois. O teste da F0 preenche o formulário, entra com a Aventureira, anda cinco passos e
+tira uma captura em `~/.local/share/legendsidle/.legendsidle/`.
 
 ## 4. Scanner de originalidade
 

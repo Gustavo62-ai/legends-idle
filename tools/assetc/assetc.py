@@ -6,6 +6,8 @@ Lê art/source/**/asset.yaml e gera, de uma vez, os arquivos que o cliente e o s
   art/build/appearances.dat          catálogo de objetos, visuais, efeitos e projéteis (protobuf)
   art/build/sprites-<n>.bmp.lzma     folhas de sprites 384x384 no formato que o OTClient lê
   art/build/catalog-content.json     índice que o cliente usa para achar os arquivos acima
+  art/build/staticdata.dat           dados estáticos do cliente (bestiário), vazio por enquanto
+  engine/client/data/things/1525/    cópia de art/build para o cliente (não versionada)
   content/core/items/items.xml       definição dos itens no servidor (nome, tipo, atributos)
   content/core/items/appearances.dat cópia do catálogo para o servidor
 
@@ -59,6 +61,7 @@ for code, (w, h) in enumerate([
     (384, 96), (384, 128), (384, 192), (384, 384)]):
     LAYOUTS[(w, h)] = code
 
+PROTOCOL = 1525  # versão de protocolo que o cliente usa para achar a pasta de assets
 FIRST_ID = {"object": 100, "outfit": 1, "effect": 1, "missile": 1}
 GROUP_CODE = {"idle": 0, "moving": 1, "initial": 2}
 
@@ -225,7 +228,7 @@ def build(args):
         set_flags(app.flags, a.get("flags"))
 
     for f in os.listdir(out):
-        if f.startswith("sprites-") or f in ("appearances.dat", "catalog-content.json"):
+        if f.startswith("sprites-") or f in ("appearances.dat", "catalog-content.json", "staticdata.dat"):
             os.remove(os.path.join(out, f))
     catalog = [{"type": "appearances", "file": "appearances.dat"}]
     for n, sheet in enumerate(packer.sheets):
@@ -236,12 +239,20 @@ def build(args):
                         "firstspriteid": sheet["first"], "lastspriteid": sheet["first"] + len(sheet["images"]) - 1, "area": 64})
     with open(os.path.join(out, "appearances.dat"), "wb") as f:
         f.write(lib.SerializeToString())
+    # staticdata: bestiário do cliente; vazio até as criaturas da F1
+    open(os.path.join(out, "staticdata.dat"), "wb").close()
+    catalog.append({"type": "staticdata", "file": "staticdata.dat"})
     with open(os.path.join(out, "catalog-content.json"), "w", encoding="utf-8") as f:
         json.dump(catalog, f, indent=1)
 
     write_items_xml(assets)
     # o servidor lê o mesmo catálogo que o cliente
     shutil.copyfile(os.path.join(out, "appearances.dat"), os.path.join(ROOT, "content", "core", "items", "appearances.dat"))
+    # o cliente procura os assets em data/things/<protocolo>/ (cópia, não versionada)
+    client_dir = os.path.join(ROOT, "engine", "client", "data", "things", str(PROTOCOL))
+    if os.path.isdir(client_dir):
+        shutil.rmtree(client_dir)
+    shutil.copytree(out, client_dir)
     print(f"assetc: {len(assets)} assets, {sum(len(s['images']) for s in packer.sheets)} sprites, {len(packer.sheets)} folha(s) -> art/build/")
 
 

@@ -10,5 +10,9 @@
   "firstspriteid": 1,
   "lastspriteid": 23,
   "area": 64
+ },
+ {
+  "type": "staticdata",
+  "file": "staticdata.dat"
  }
 ]

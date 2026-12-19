@@ -17,3 +17,5 @@ art/preview/
 key.pem
 *.pem
 infra/secrets/
+engine/client/data/things/1525/
+engine/client/legendsidlerc.lua

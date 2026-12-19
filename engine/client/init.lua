@@ -55,10 +55,11 @@ if ENABLE_SERVERS then
     --
     Servers_init = {
         -- Servidor local de desenvolvimento do Legends Idle
-        ["127.0.0.1"] = {
-            port = 7171,
+        -- (protocolo >= 1200 entra pelo servidor de login HTTP, infra/docker-compose.yml)
+        ["http://127.0.0.1:8088/login"] = {
+            port = 8088,
             protocol = 1525,
-            httpLogin = false
+            httpLogin = true
         }
     }
 end
